@@ -1,5 +1,5 @@
 { inputs, self, ... }: {
-  flake.nixosConfigurations.host = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations.igloo = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [ system ];
   };
 }
