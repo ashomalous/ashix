@@ -2,6 +2,7 @@
   flake.nixosModules.system = { pkgs, lib, ... }: {
     imports = with self.nixosModules; [
       ashomaly
+      bootloader
       networking
     ];
 
