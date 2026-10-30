@@ -1,6 +1,9 @@
 { self, ... }: {
   flake.nixosModules.system = { pkgs, lib, ... }: {
-    imports = with self.nixosModules; [ ashomaly ];
+    imports = with self.nixosModules; [
+      ashomaly
+      networking
+    ];
 
     environment.systemPackages = with pkgs; [ git ];
 
