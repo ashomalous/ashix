@@ -1,5 +1,5 @@
 { self, ... }: {
-  flake.nixosModules.system = { pkgs, lib, ... }: {
+  flake.nixosModules.system = { pkgs, ... }: {
     imports = with self.nixosModules; [
       ashomaly
       bootloader
@@ -7,7 +7,5 @@
     ];
 
     environment.systemPackages = with pkgs; [ git ];
-
-    nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   };
 }
