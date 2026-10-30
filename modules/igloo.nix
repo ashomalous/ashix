@@ -1,5 +1,8 @@
 { self, ... }: {
-  flake.nixosModules.igloo = { ... }: {
-    imports = with self.nixosModules; [ system ];
+  flake.nixosModules.igloo = _: {
+    imports = with self.nixosModules; [
+      system
+      git
+    ];
   };
 }
