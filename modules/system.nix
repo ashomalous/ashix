@@ -1,11 +1,9 @@
 { self, ... }: {
-  flake.nixosModules.system = { pkgs, ... }: {
+  flake.nixosModules.system = _: {
     imports = with self.nixosModules; [
       ashomaly
       bootloader
       networking
     ];
-
-    environment.systemPackages = with pkgs; [ git ];
   };
 }

@@ -1,5 +1,5 @@
-{...}: {
-  flake.nixosModules.colemak = {...}: {
+{
+  flake.nixosModules.colemak = _: {
     services.xserver.xkb = {
       layout = "us";
       variant = "colemak";
