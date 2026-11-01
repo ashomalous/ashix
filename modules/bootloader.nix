@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.bootloader = {pkgs, ...}: {
+  flake.nixosModules.bootloader = { pkgs, ... }: {
     boot = {
       loader = {
         timeout = 3;
@@ -7,11 +7,18 @@
         grub = {
           efiSupport = true;
           device = "nodev";
+          theme = pkgs.catppuccin-grub;
         };
       };
-      # plymouth = {
-      #   enable = true;
-      # };
+      plymouth = {
+        enable = true;
+        theme = "catppuccin-mocha";
+        themePackages = with pkgs; [
+          (catppuccin-plymouth.override {
+            variant = "mocha";
+          })
+        ];
+      };
       kernelPackages = pkgs.linuxPackages_latest;
     };
   };
