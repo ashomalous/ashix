@@ -4,6 +4,7 @@
       ashomaly
       system
       git
+      bluetooth
     ];
   };
 }
