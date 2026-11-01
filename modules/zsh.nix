@@ -7,6 +7,7 @@
           pkgs.carapace
           pkgs.devenv
           pkgs.fzf
+          pkgs.zoxide
         ];
 
         zshAliases = {
@@ -31,6 +32,8 @@
             eval "$(${lib.getExe self'.packages.oh-my-posh} init zsh)" 
 
             eval "$(${lib.getExe pkgs.devenv} hook zsh)"
+
+            eval "$(${lib.getExe pkgs.zoxide} init zsh --cmd cd)"
           '';
       };
     }
