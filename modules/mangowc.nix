@@ -1,8 +1,16 @@
 { inputs, moduleWithSystem, ... }: {
   flake.nixosModules.mangowc = moduleWithSystem (
-    { self', ... }: {
+    { self', pkgs, ... }: {
       programs.mangowc.enable = true;
       programs.mangowc.package = self'.packages.mangowc;
+
+      xdg.portal = {
+        enable = true;
+        extraPortals = with pkgs; [
+          xdg-desktop-portal-gtk
+          xdg-desktop-portal-wlr
+        ];
+      };
     }
   );
 
@@ -16,9 +24,11 @@
     {
       packages.mangowc = inputs.wrappers.wrappers.mangowc.wrap {
         inherit pkgs;
-        autostart_sh = ''
-
-        '';
+        autostart_sh = # sh
+          ''
+            ${lib.getExe pkgs.wl-clip-persist} --clipboard regular --reconnect-tries 0 &
+            ${lib.getExe' pkgs.wl-clipboard "wl-paste"} --type text --watch ${lib.getExe pkgs.cliphist} store &
+          '';
 
         settings =
           let
